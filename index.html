@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="hr">
+<head>
+<meta charset="utf-8">
+<title>Kvantni pokusi za PowerPoint</title>
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<style>
+:root{color-scheme:light}body{margin:0;font:17px/1.55 system-ui,"Segoe UI",Arial,sans-serif;color:#14110f;background:#fff}main{max-width:820px;margin:auto;padding:48px 20px 80px;display:grid;gap:22px}h1,h2{font-family:Georgia,serif;font-weight:500;line-height:1.12;margin:0}h1{font-size:42px}h2{font-size:27px;margin-top:18px}p,ol{margin:0}ol{padding-left:22px;display:grid;gap:8px}label{font-weight:600;display:grid;gap:6px}input{font:inherit;padding:10px;border:2px solid #14110f;border-radius:6px;width:100%;box-sizing:border-box}button{font:600 17px system-ui,sans-serif;background:#1d2bd8;color:#fff;border:0;border-radius:6px;padding:13px 22px;cursor:pointer;justify-self:start}button:disabled{opacity:.4}code{background:#f3f3f0;padding:2px 6px;overflow-wrap:anywhere}iframe{width:100%;aspect-ratio:16/9;border:1px solid #d5d5cf}
+</style>
+</head>
+<body><main>
+<h1>Kvantni pokusi za PowerPoint</h1>
+<p>Dodatak stavlja interaktivni pokus na slajd: novčić, kubite, valove ili algoritam.</p>
+<h2>Preuzmi datoteku za PowerPoint</h2>
+<label for="u">Adresa ove mape<input id="u" type="url"></label>
+<p id="m" aria-live="polite"></p>
+<button id="d">Preuzmi manifest.xml</button>
+<h2>Windows</h2>
+<ol><li>Napravi mapu, npr. <code>C:\Dodaci</code>, i u nju stavi <code>manifest.xml</code>.</li><li>Desni klik na mapu, Properties, Sharing, Share. Zapiši mrežnu putanju, npr. <code>\\RACUNALO\Dodaci</code>.</li><li>U PowerPointu: File, Options, Trust Center, Trust Center Settings, Trusted Add-in Catalogs. Upiši putanju, klikni Add catalog i označi Show in Menu.</li><li>Zatvori i ponovno otvori PowerPoint.</li><li>Home, Add-ins, Advanced, zatim SHARED FOLDER. Odaberi „Kvantni pokusi“ i klikni Add.</li></ol>
+<h2>Mac</h2>
+<ol><li>U Finderu pritisni Cmd+Shift+G i otvori <code>/Users/TVOJE_IME/Library/Containers/com.microsoft.Powerpoint/Data/Documents/wef</code>. Ako mapa <code>wef</code> ne postoji, napravi je.</li><li>Kopiraj u nju <code>manifest.xml</code> i ponovno pokreni PowerPoint.</li><li>Home, Add-ins, „Kvantni pokusi“.</li></ol>
+<h2>Isprobaj ovdje</h2>
+<iframe src="pokus.html" title="Pregled pokusa"></iframe>
+</main>
+<script>
+const u=document.getElementById('u'),m=document.getElementById('m'),d=document.getElementById('d');
+if(location.protocol==='https:')u.value=new URL('.',location.href).href;
+const baza=()=>{try{const x=new URL(u.value.trim());if(x.protocol!=='https:')return null;return x.href.replace(/[^/]*$/,'')}catch{return null}};
+const provjeri=()=>{const b=baza();d.disabled=!b;m.textContent=b?'PowerPoint će otvarati '+b+'pokus.html':'Upiši adresu koja počinje s https:// i završava kosom crtom.'};
+const x=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/"/g,'&quot;');
+const manifest=b=>`<?xml version="1.0" encoding="UTF-8"?>
+<OfficeApp xmlns="http://schemas.microsoft.com/office/appforoffice/1.1" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xsi:type="ContentApp">
+  <Id>83862221-762f-417a-af6b-4807f710b4f8</Id>
+  <Version>1.0.0.0</Version>
+  <ProviderName>Kvantni pokusi</ProviderName>
+  <DefaultLocale>hr-HR</DefaultLocale>
+  <DisplayName DefaultValue="Kvantni pokusi"/>
+  <Description DefaultValue="Interaktivni pokusi za objašnjavanje kvantnog računala na slajdu."/>
+  <IconUrl DefaultValue="${x(b)}ikona-32.png"/>
+  <HighResolutionIconUrl DefaultValue="${x(b)}ikona-64.png"/>
+  <SupportUrl DefaultValue="${x(b)}index.html"/>
+  <Hosts>
+    <Host Name="Presentation"/>
+  </Hosts>
+  <DefaultSettings>
+    <SourceLocation DefaultValue="${x(b)}pokus.html"/>
+    <RequestedWidth>960</RequestedWidth>
+    <RequestedHeight>540</RequestedHeight>
+  </DefaultSettings>
+  <Permissions>Restricted</Permissions>
+</OfficeApp>
+`;
+u.oninput=provjeri;provjeri();
+d.onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([manifest(baza())],{type:'application/xml'}));a.download='manifest.xml';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)};
+</script>
+</body></html>
