@@ -19,13 +19,15 @@ spin();
 $('dots').innerHTML='<i></i>'.repeat(300);
 const dots=[...$('dots').children],sup=e=>'10<sup>'+e+'</sup>';
 const T=[[1,'they fit on one sheet of paper'],[7,'easy for an ordinary computer'],[17,'more than the population of Osijek'],[20,'more than the population of Zagreb'],[22,'more than the population of Croatia'],[33,'more than the people alive today'],[37,'more than all the people who ever lived'],[39,'more than the stars in the Milky Way'],[46,'more than the cells in a human body'],[63,'more than the grains of sand on all the world’s beaches'],[83,'more than the water molecules in a glass'],[93,'more than the atoms in a human body'],[126,'more than the atoms in everyone on Earth combined'],[156,'more than the water molecules in all the oceans'],[167,'more than the atoms in the whole Earth'],[190,'more than the atoms in the Sun'],[230,'more than the atoms in all the stars of the Milky Way'],[266,'more than the atoms in the visible universe']];
+/* Marks appear only when reached: a full description takes 16 bytes per combination, so 2 KB holds 7 qubits and 4 GB holds 28. The last field is how close a drag must come to settle on the mark. */
+const M=[[7,'Arduino','all that fits in the Arduino’s memory.',1],[28,'phone','all that fits in the phone’s memory.',3],[160,'caffeine','what it takes to describe one caffeine molecule, even in its simplest model.',5]];let mk=M[0];
 const nDraw=()=>{const n=+$('n').value;$('nV').textContent=n;dots.forEach((d,i)=>d.classList.toggle('on',i<n));
 const l=n*Math.log10(2);let e=Math.floor(l),m=Math.round(10**(l-e)*10)/10;if(m>=10){m=1;e++}
 if(n<=40)$('comb').textContent=hr(2**n);else $('comb').innerHTML='about '+hr(m,1)+' × '+sup(e);
-$('kof').style.visibility=n<160?'hidden':'visible';$('kof').setAttribute('aria-pressed',n===160);$('combT').textContent=n===160?'combinations: what it takes to describe one caffeine molecule exactly.':'combinations in the shared description of the entangled qubits: '+T.filter(t=>t[0]<=n).pop()[1]+'.'+(n===120?' IBM Nighthawk has this many qubits.':'')};
-/* While dragging, the slider settles on 160 when it comes close; arrow keys still move one by one. */
+const w=M.filter(m=>m[0]<=n).pop();$('kof').style.visibility=w?'visible':'hidden';if(w){mk=w;$('kof').textContent=w[0]+': '+w[1];$('kof').style.left='calc(8px + (100% - 16px) * '+(w[0]-2)/298+')';$('kof').classList.toggle('l',w[0]<100)}const at=w&&w[0]===n;$('kof').setAttribute('aria-pressed',!!at);$('combT').textContent=at?'combinations: '+w[2]:'combinations in the shared description of the entangled qubits: '+T.filter(t=>t[0]<=n).pop()[1]+'.'+(n===120?' IBM Nighthawk has this many qubits.':'')};
+/* While dragging, the slider settles on a mark when it comes close; arrow keys still move one by one. */
 let drag=false;$('n').onpointerdown=()=>drag=true;addEventListener('pointerup',()=>drag=false);addEventListener('pointercancel',()=>drag=false);
-$('n').oninput=()=>{if(drag&&Math.abs($('n').value-160)<=5)$('n').value=160;nDraw()};$('kof').onclick=()=>{$('n').value=160;nDraw()};nDraw();
+$('n').oninput=()=>{const m=drag&&M.find(m=>Math.abs($('n').value-m[0])<=m[3]);if(m)$('n').value=m[0];nDraw()};$('kof').onclick=()=>{$('n').value=mk[0];nDraw()};nDraw();
 
 const sine=(W,mid,a,f,n)=>{let d='';for(let x=0;x<=W;x+=W/100)d+=(x?'L':'M')+x.toFixed(1)+' '+(mid-a*Math.sin(x/W*Math.PI*2*n+f)).toFixed(2);return d};
 const wave=()=>{const f=$('w').value/100*Math.PI,q=Math.cos(f/2)**2*100;
