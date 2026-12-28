@@ -6,7 +6,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap">
-<link rel="stylesheet" href="pokusi.css?v=12">
+<link rel="stylesheet" href="pokusi.css?v=13">
 </head>
 <body>
 <div id="izbor" role="group" aria-label="Choose an experiment"></div>
@@ -21,7 +21,7 @@
 <div class="tally"><span>0</span><div class="bar"><i id="b0"></i></div><span id="t0"></span><span>1</span><div class="bar"><i id="b1"></i></div><span id="t1"></span></div>
 <b>Set the spin</b><div class="pick" id="odds"><button data-p="50" aria-pressed="true">Even</button><button data-p="80" aria-pressed="false">Leaning to 1</button><button data-p="95" aria-pressed="false">Leaning hard</button></div>
 <p id="hundredT" aria-live="polite"></p></div></div></section>
-<section class="pokus" id="p-kubiti"><div><div class="dots" id="dots" aria-hidden="true"></div><div><label for="n">Entangled qubits: <span id="nV"></span></label><input type="range" id="n" min="2" max="300" value="3"></div></div><div><div id="comb"></div><p id="combT"></p></div></section>
+<section class="pokus" id="p-kubiti"><div><div class="dots" id="dots" aria-hidden="true"></div><div><label for="n">Entangled qubits: <span id="nV"></span></label><input type="range" id="n" min="2" max="300" value="3"><div id="nM"><button id="kof">160: caffeine</button></div></div></div><div><div id="comb"></div><p id="combT"></p></div></section>
 <section class="pokus" id="p-valovi"><div><svg class="wfig" viewBox="0 0 600 330" role="img" aria-label="Two waves and their sum"><path d="M187.5 8V322" style="stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 6"/><path id="w1" style="stroke:var(--link)"/><path id="w2" style="stroke:var(--link)"/><path id="w3" style="stroke:#f4c64f;stroke-width:8"/><text x="0" y="16">First wave</text><text x="0" y="106">Second wave</text><text x="0" y="204">Combined</text></svg></div><div><div><label for="w">Shift the second wave</label><input type="range" id="w" min="0" max="100" value="0"><div class="wl"><span>crest on crest</span><span>crest on trough</span></div></div>
 <div class="wch"><span>Chance of this outcome</span><div class="bar"><i id="wB"></i></div><span id="wP"></span></div>
 <p id="wT"></p></div></section>
@@ -30,8 +30,8 @@
 <p id="caught" aria-live="polite" style="min-height:4.7em"></p></div></section>
 <section class="pokus" id="p-moore"><div><div class="row"><button class="main" id="moPlay">Play</button><div class="seg" role="group" aria-label="Scale"><button data-s="log" aria-pressed="true">Log scale</button><button data-s="lin" aria-pressed="false">Linear scale</button></div></div><p id="moCap" aria-live="polite"></p><div class="fig"><svg id="mo" role="img" aria-label="Transistors per chip from 1971 to 2025"></svg><div id="moTip" hidden></div></div><input type="range" id="moY" min="1971" max="2025" value="1971" aria-label="Year"></div><div><div><h3 id="moName"></h3><p id="moCount"></p></div><div><div class="num" id="moX"></div><p class="cap" id="moD"></p></div><div id="moS"><button id="moQ">Enough for one caffeine molecule?</button><div id="moA" hidden><div class="num" id="moP"></div><h3 id="moK2">to describe one caffeine molecule</h3><p class="cap">Transistors we have</p><p class="dug" id="moH"></p><p class="cap">Numbers caffeine needs</p><p class="dug" id="moN"></p></div></div><p class="src2">If doubling every two years never stops, with one number per transistor. Sources: Wikipedia; R. Sutor, Dancing with Qubits.</p></div></section>
 </div>
-<script src="pokusi.js?v=12"></script>
-<script src="moore.js?v=12"></script>
-<script src="okvir.js?v=12"></script>
+<script src="pokusi.js?v=13"></script>
+<script src="moore.js?v=13"></script>
+<script src="okvir.js?v=13"></script>
 </body>
 </html>
