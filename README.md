@@ -1,6 +1,6 @@
 # Quantum experiments for PowerPoint
 
-An add-in that puts an interactive experiment on a slide: coin, qubits, waves or algorithm.
+An add-in that puts an interactive experiment on a slide: coin, qubits, waves, algorithm or Moore’s law.
 
 ## Publish on GitHub Pages
 
