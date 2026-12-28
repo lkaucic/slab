@@ -1,35 +1,35 @@
 <!DOCTYPE html>
-<html lang="hr" data-theme="light">
+<html lang="en" data-theme="light">
 <head>
 <meta charset="utf-8">
-<title>Kvantni pokusi</title>
+<title>Quantum experiments</title>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <script src="https://appsforoffice.microsoft.com/lib/1/hosted/office.js"></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&family=Spectral:wght@500;600&display=swap">
-<link rel="stylesheet" href="pokusi.css">
+<link rel="stylesheet" href="pokusi.css?v=6">
 </head>
 <body>
-<div id="izbor" role="group" aria-label="Odaberi pokus"></div>
+<div id="izbor" role="group" aria-label="Choose an experiment"></div>
 <div id="okvir">
-<section class="pokus blue" id="p-novcic"><div><div class="table"><div class="tilt" id="tilt"><div class="coin spin" id="coin" aria-hidden="true">
+<section class="pokus" id="p-novcic"><div><div class="table"><div class="tilt" id="tilt"><div class="coin spin" id="coin" aria-hidden="true"><i style="transform:translateZ(-6px)"></i><i style="transform:translateZ(-5px)"></i><i style="transform:translateZ(-4px)"></i><i style="transform:translateZ(-3px)"></i><i style="transform:translateZ(-2px)"></i><i style="transform:translateZ(-1px)"></i><i style="transform:translateZ(0px)"></i><i style="transform:translateZ(1px)"></i><i style="transform:translateZ(2px)"></i><i style="transform:translateZ(3px)"></i><i style="transform:translateZ(4px)"></i><i style="transform:translateZ(5px)"></i><i style="transform:translateZ(6px)"></i>
 <svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#b98a1e"/><circle cx="100" cy="100" r="94" fill="#f4c64f"/><path d="M100 6a94 94 0 0 1 94 94h-24a70 70 0 0 0-70-70z" fill="#ffe08a"/><circle cx="100" cy="100" r="68" fill="#a9abb5"/><circle cx="100" cy="100" r="65" fill="#e3e4ea"/><path d="M48 139a65 65 0 0 1 91-91z" fill="#f6f6f9"/><text x="100" y="136" text-anchor="middle" font-family="Spectral,Georgia,serif" font-weight="600" font-size="104" fill="#33343e">0</text></svg>
-<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#7d808e"/><circle cx="100" cy="100" r="94" fill="#dcdde5"/><path d="M100 6a94 94 0 0 1 94 94h-24a70 70 0 0 0-70-70z" fill="#f6f6f9"/><circle cx="100" cy="100" r="68" fill="#b98a1e"/><circle cx="100" cy="100" r="65" fill="#f4c64f"/><path d="M48 139a65 65 0 0 1 91-91z" fill="#ffe08a"/><text x="100" y="136" text-anchor="middle" font-family="Spectral,Georgia,serif" font-weight="600" font-size="104" fill="#4a3403">1</text></svg>
+<svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="98" fill="#5f6270"/><circle cx="100" cy="100" r="94" fill="#b4b8c4"/><path d="M100 6a94 94 0 0 1 94 94h-24a70 70 0 0 0-70-70z" fill="#d3d6df"/><circle cx="100" cy="100" r="68" fill="#b98a1e"/><circle cx="100" cy="100" r="65" fill="#f4c64f"/><path d="M48 139a65 65 0 0 1 91-91z" fill="#ffe08a"/><text x="100" y="136" text-anchor="middle" font-family="Spectral,Georgia,serif" font-weight="600" font-size="104" fill="#4a3403">1</text></svg>
 </div></div></div>
 </div><div style="justify-items:center"><div id="state" aria-live="polite"></div>
-<div class="row"><button class="main" id="catch">Uhvati novčić</button><button id="hundred">Zavrti i uhvati 100 puta</button></div>
-<div class="ctl"><b id="barT" aria-live="polite">Što će pokazati sljedeće hvatanje?</b>
+<div class="row"><button class="main" id="catch">Catch the coin</button><button id="hundred">Spin and catch 100 times</button></div>
+<div class="ctl"><b id="barT" aria-live="polite">What will the next catch show?</b>
 <div class="tally"><span>0</span><div class="bar"><i id="b0"></i></div><span id="t0"></span><span>1</span><div class="bar"><i id="b1"></i></div><span id="t1"></span></div>
-<b>Namjesti vrtnju</b><div class="pick" id="odds"><button data-p="50" aria-pressed="true">Ravnomjerno</button><button data-p="80" aria-pressed="false">Nagnuto prema 1</button><button data-p="95" aria-pressed="false">Jako nagnuto</button></div>
+<b>Set the spin</b><div class="pick" id="odds"><button data-p="50" aria-pressed="true">Even</button><button data-p="80" aria-pressed="false">Leaning to 1</button><button data-p="95" aria-pressed="false">Leaning hard</button></div>
 <p id="hundredT" aria-live="polite"></p></div></div></section>
-<section class="pokus" id="p-kubiti"><div><div class="dots" id="dots" aria-hidden="true"></div><div><label for="n">Broj spregnutih kubita: <span id="nV"></span></label><input type="range" id="n" min="1" max="300" value="3"></div></div><div><div id="comb"></div><p id="combT"></p></div></section>
-<section class="pokus" id="p-valovi"><div><svg class="wfig" viewBox="0 0 600 330" role="img" aria-label="Dva vala i njihov zbroj"><path d="M187.5 8V322" style="stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 6"/><path id="w1" style="stroke:var(--link)"/><path id="w2" style="stroke:var(--link)"/><path id="w3" style="stroke:#f4c64f;stroke-width:8"/><text x="0" y="16">Prvi val</text><text x="0" y="106">Drugi val</text><text x="0" y="204">Zajedno</text></svg></div><div><div><label for="w">Pomakni drugi val</label><input type="range" id="w" min="0" max="100" value="0"><div class="wl"><span>brijeg na brijeg</span><span>brijeg na dol</span></div></div>
-<div class="wch"><span>Šansa za taj ishod</span><div class="bar"><i id="wB"></i></div><span id="wP"></span></div>
+<section class="pokus" id="p-kubiti"><div><div class="dots" id="dots" aria-hidden="true"></div><div><label for="n">Entangled qubits: <span id="nV"></span></label><input type="range" id="n" min="1" max="300" value="3"></div></div><div><div id="comb"></div><p id="combT"></p></div></section>
+<section class="pokus" id="p-valovi"><div><svg class="wfig" viewBox="0 0 600 330" role="img" aria-label="Two waves and their sum"><path d="M187.5 8V322" style="stroke:var(--mute);stroke-width:1.5;stroke-dasharray:5 6"/><path id="w1" style="stroke:var(--link)"/><path id="w2" style="stroke:var(--link)"/><path id="w3" style="stroke:#f4c64f;stroke-width:8"/><text x="0" y="16">First wave</text><text x="0" y="106">Second wave</text><text x="0" y="204">Combined</text></svg></div><div><div><label for="w">Shift the second wave</label><input type="range" id="w" min="0" max="100" value="0"><div class="wl"><span>crest on crest</span><span>crest on trough</span></div></div>
+<div class="wch"><span>Chance of this outcome</span><div class="bar"><i id="wB"></i></div><span id="wP"></span></div>
 <p id="wT"></p></div></section>
 <section class="pokus" id="p-algoritam"><div><div class="outs" id="outs"></div>
-</div><div><div class="row"><button class="main" id="step"></button><button id="catch3">Uhvati sva tri</button><button id="reset3">Ispočetka</button></div>
+</div><div><div class="row"><button class="main" id="step"></button><button id="catch3">Catch all three</button><button id="reset3">Start over</button></div>
 <p id="caught" aria-live="polite" style="min-height:4.7em"></p></div></section>
 </div>
-<script src="pokusi.js"></script>
-<script src="okvir.js"></script>
+<script src="pokusi.js?v=6"></script>
+<script src="okvir.js?v=6"></script>
 </body>
 </html>

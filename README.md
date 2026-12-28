@@ -1,29 +1,17 @@
-# Kvantni pokusi za PowerPoint
+# Quantum experiments for PowerPoint
 
-Dodatak koji na slajd stavlja interaktivni pokus: novčić, kubite, valove ili algoritam.
+An add-in that puts an interactive experiment on a slide: coin, qubits, waves or algorithm.
 
-## Objava na GitHub Pages
+## Publish on GitHub Pages
 
-1. Na GitHubu napravi novi javni repozitorij `kvantni-pokusi`.
-2. Učitaj sve datoteke iz ove mape (Add file, Upload files) i spremi.
-3. Settings, Pages, Deploy from a branch, grana `main`, mapa `/ (root)`, Save.
-4. Nakon minute-dvije otvori `https://TVOJE_IME.github.io/kvantni-pokusi/`.
-5. Klikni „Preuzmi manifest.xml“ i prati upute na toj stranici za Windows ili Mac.
+1. Upload all files from this folder to a public repository.
+2. Open Settings, Pages, choose Deploy from a branch, `main`, `/ (root)`, and save.
+3. Open `https://YOUR_NAME.github.io/REPOSITORY/`, download `manifest.xml` and follow the steps for Mac.
 
-## Korištenje
+## Use
 
-- Umetni dodatak na slajd i gore odaberi pokus. Izbor se sprema u prezentaciju.
-- Povuci rub okvira za veličinu, sadržaj se sam prilagođava.
-- U projekciji se izbornik skriva.
+- Insert the add-in on a slide and choose an experiment at the top. The choice is saved in the presentation.
+- Drag the edge of the frame to resize it. The content adjusts by itself.
+- The menu is hidden in the slide show.
 
-## Datoteke
-
-| Datoteka | Čemu služi |
-|---|---|
-| `index.html` | Upute i izrada manifesta s pravom adresom |
-| `pokus.html` | Ono što PowerPoint prikazuje na slajdu |
-| `pokusi.js`, `pokusi.css` | Četiri pokusa i izgled |
-| `okvir.js` | Veza s PowerPointom, izbor pokusa, veličina |
-| `ikona-32.png`, `ikona-64.png` | Ikone |
-
-Za rad treba internet, jer PowerPoint pokuse učitava s te adrese.
+PowerPoint loads the experiments from this address, so they need an internet connection.
