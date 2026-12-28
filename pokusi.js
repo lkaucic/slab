@@ -22,8 +22,10 @@ const T=[[1,'they fit on one sheet of paper'],[7,'easy for an ordinary computer'
 const nDraw=()=>{const n=+$('n').value;$('nV').textContent=n;dots.forEach((d,i)=>d.classList.toggle('on',i<n));
 const l=n*Math.log10(2);let e=Math.floor(l),m=Math.round(10**(l-e)*10)/10;if(m>=10){m=1;e++}
 if(n<=40)$('comb').textContent=hr(2**n);else $('comb').innerHTML='about '+hr(m,1)+' × '+sup(e);
-$('kof').setAttribute('aria-pressed',n===160);$('combT').textContent=n===160?'combinations: what it takes to describe one caffeine molecule exactly.':'combinations in the shared description of the entangled qubits: '+T.filter(t=>t[0]<=n).pop()[1]+'.'+(n===120?' IBM Nighthawk has this many qubits.':'')};
-$('n').oninput=nDraw;$('kof').onclick=()=>{$('n').value=160;nDraw()};nDraw();
+$('kof').style.visibility=n<160?'hidden':'visible';$('kof').setAttribute('aria-pressed',n===160);$('combT').textContent=n===160?'combinations: what it takes to describe one caffeine molecule exactly.':'combinations in the shared description of the entangled qubits: '+T.filter(t=>t[0]<=n).pop()[1]+'.'+(n===120?' IBM Nighthawk has this many qubits.':'')};
+/* While dragging, the slider settles on 160 when it comes close; arrow keys still move one by one. */
+let drag=false;$('n').onpointerdown=()=>drag=true;addEventListener('pointerup',()=>drag=false);addEventListener('pointercancel',()=>drag=false);
+$('n').oninput=()=>{if(drag&&Math.abs($('n').value-160)<=5)$('n').value=160;nDraw()};$('kof').onclick=()=>{$('n').value=160;nDraw()};nDraw();
 
 const sine=(W,mid,a,f,n)=>{let d='';for(let x=0;x<=W;x+=W/100)d+=(x?'L':'M')+x.toFixed(1)+' '+(mid-a*Math.sin(x/W*Math.PI*2*n+f)).toFixed(2);return d};
 const wave=()=>{const f=$('w').value/100*Math.PI,q=Math.cos(f/2)**2*100;
