@@ -1,9 +1,9 @@
-/* Moore's law as motivation: a full description of nature doubles with every particle, so each doubling of transistors covers about one more. Counts: Wikipedia, single-die chips. */
+/* Moore's law as motivation. An exact description of caffeine takes about 10^48 = 2^160 numbers (80 orbitals, 160 spin-orbitals), so the years left are 2 x (160 - log2 of the transistor count). Counts: Wikipedia, single-die chips. */
 {
 const $=i=>document.getElementById(i),C=[[1971,'Intel 4004',2250],[1974,'Intel 8080',6000],[1978,'Intel 8086',29000],[1982,'Intel 80286',134000],[1985,'Intel 80386',275000],[1989,'Intel 80486',1180235],[1993,'Intel Pentium',3.1e6],[1997,'Intel Pentium II',7.5e6],[2000,'Intel Pentium 4',42e6],[2006,'Intel Core 2 Duo',291e6],[2008,'Intel Core i7',731e6],[2015,'IBM z13',3.99e9],[2017,'IBM z14',6.1e9],[2020,'Apple M1',16e9],[2022,'Nvidia H100',80e9],[2025,'Nvidia GB202',92.2e9]];
 const fmt=v=>v>=1e9?+(v/1e9).toFixed(1)+' billion':v>=1e6?+(v/1e6).toFixed(1)+' million':Math.round(v).toLocaleString('en-US');
 const svg=$('mo'),tip=$('moTip');let scale='log',mix=0,year=1971,timer=0,raf=0,pts=[];
-$('moC').innerHTML='<i></i>'.repeat(27);
+$('moN').innerHTML='1'+',<wbr>000'.repeat(16);
 const last=()=>C.filter(c=>c[0]<=year).pop();
 /* mix: 0 = log, 1 = linear; the switch animates between the two */
 const draw=()=>{const W=svg.clientWidth,H=svg.clientHeight;if(!W)return;const L=54,R=W-16,T=16,B=H-28,nar=W<560;svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
@@ -21,7 +21,7 @@ s+=`<path d="${pts.map((p,i)=>(i?'L':'M')+p[0].toFixed(1)+' '+p[1].toFixed(1)).j
 pts.forEach((p,i)=>{const e=i===pts.length-1;s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${e?8:5}" fill="${e?'var(--brass)':'var(--data)'}" stroke="${e?'var(--ink)':'var(--bg)'}" stroke-width="2"/>`});
 const show=nar?[0]:[0,5,11];if(mix<.5)pts.forEach((p,i)=>{if(show.includes(i)&&i<pts.length-1)s+=`<text class="k" x="${p[0]+12}" y="${p[1]+18}" opacity="${1-2*mix}">${p[2][1]}</text>`});
 svg.innerHTML=s};
-const read=()=>{const c=last(),m=c[2]/2250,d=Math.round(Math.log2(m));$('moName').textContent=c[1]+', '+c[0];$('moCount').textContent=fmt(c[2])+' transistors';$('moX').textContent='×'+fmt(m);$('moD').textContent=d?'transistors since 1971, after '+d+' doubling'+(d===1?'':'s'):'the starting point';$('moQ').style.visibility=d?'visible':'hidden';$('moP').textContent='+'+d+' particle'+(d===1?'':'s');[...$('moC').children].forEach((e,i)=>{e.classList.toggle('on',i<d);e.style.visibility=i<25?'visible':'hidden'});$('moY').value=year};
+const read=()=>{const c=last(),m=c[2]/2250,d=Math.round(Math.log2(m));$('moName').textContent=c[1]+', '+c[0];$('moCount').textContent=fmt(c[2])+' transistors';$('moX').textContent='×'+fmt(m);$('moD').textContent=d?'transistors since 1971, after '+d+' doubling'+(d===1?'':'s'):'the starting point';$('moP').textContent=Math.round((160-Math.log2(c[2]))/5)*10+' more years';$('moH').textContent=c[2].toLocaleString('en-US');$('moY').value=year};
 const set=y=>{year=y;tip.hidden=true;draw();read()};
 const caption=()=>$('moCap').textContent=scale==='log'?'Transistors per chip. Each gridline is 100 times more, so steady doubling looks like a straight line.':'The same chips on an ordinary scale. Nearly all the growth is in the last few years.';
 const show=v=>{$('moQ').hidden=v;$('moA').hidden=!v};$('moQ').onclick=()=>show(true);
